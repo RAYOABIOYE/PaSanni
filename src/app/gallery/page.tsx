@@ -88,7 +88,6 @@ export default function GalleryPage() {
     <div className="gallery-page">
       {/* 1. HERO BANNER */}
       <section className="gallery-hero-banner">
-        <span className="royal-badge">PHOTOGRAPH ARCHIVES</span>
         <h1>The Sanni Abioye Family Gallery</h1>
         <p>
           Photographs of family elders, ancestral landmarks, and gatherings from

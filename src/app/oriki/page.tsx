@@ -99,7 +99,6 @@ export default function OrikiPage() {
     <div className="oriki-page">
       {/* 1. HERO BANNER */}
       <section className="oriki-hero-banner">
-        <span className="royal-badge">ANCESTRAL PRAISE POETRY</span>
         <h1>Oriki Abioye: Ancestral Praise Poetry</h1>
         <p>
           The traditional oral poetry recounting the lineage, historical

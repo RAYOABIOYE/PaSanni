@@ -15,8 +15,6 @@ export default function ScrollObserver() {
       ".reveal-right",
       ".reveal-scale",
       ".milestone-card",
-      ".branch-card",
-      ".matriarch-card",
       ".stat-item",
       ".about-magazine-block",
       ".anthem-showcase-box",

@@ -13,7 +13,6 @@ export default function AboutPage() {
     <div className="about-page">
       {/* 1. HERO BANNER */}
       <section className="about-hero-banner">
-        <span className="royal-badge">HISTORICAL EXPANSIONS AND SETTLEMENT</span>
         <h1>Agricultural Enterprise and Egba History</h1>
         <p>
           The agricultural enterprise of Pa Sanni Abioye across Erinle and Komi,

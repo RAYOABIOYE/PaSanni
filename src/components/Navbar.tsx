@@ -92,8 +92,7 @@ export default function Navbar() {
                   className={isActive ? "active" : ""}
                   onClick={closeMenu}
                 >
-                  <span className="nav-link-text">{link.label}</span>
-                  {isActive && <span className="nav-active-dot" />}
+                  {link.label}
                 </Link>
               </li>
             );

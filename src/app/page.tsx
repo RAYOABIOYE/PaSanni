@@ -83,10 +83,6 @@ export default function HomePage() {
         <div className="hero-gradient-overlay" />
 
         <div className="hero-inner">
-          <div className="royal-badge">
-            <span>FAMILY HISTORY AND HERITAGE SINCE 1856</span>
-          </div>
-
           <h1 className="hero-title">
             {headline}
             <span className="typewriter-cursor" style={{ opacity: 0.8, color: "var(--accent-gold)" }}>

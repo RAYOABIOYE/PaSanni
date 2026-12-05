@@ -55,7 +55,6 @@ export default function ContactPage() {
     <div className="contact-page">
       {/* 1. HERO BANNER */}
       <section className="contact-hero-banner">
-        <span className="royal-badge">FAMILY SECRETARIAT</span>
         <h1>Contact the Sanni Abioye Family Secretariat</h1>
         <p>
           Inquiries regarding family registry records, genealogical documentation,

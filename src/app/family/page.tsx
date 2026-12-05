@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState, useMemo, useEffect } from "react";
+import { createPortal } from "react-dom";
 import Image from "next/image";
 import { wivesAndProgenitor, children16, FamilyMember } from "@/data/familyData";
 
@@ -67,6 +68,11 @@ export default function FamilyPage() {
   const [copiedLineage, setCopiedLineage] = useState(false);
   const [modalSearchInput, setModalSearchInput] = useState("");
   const [modalActiveQuery, setModalActiveQuery] = useState("");
+  const [mounted, setMounted] = useState(false);
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
 
   // Close modal on Escape
   useEffect(() => {
@@ -76,6 +82,16 @@ export default function FamilyPage() {
     window.addEventListener("keydown", handleKeyDown);
     return () => window.removeEventListener("keydown", handleKeyDown);
   }, []);
+
+  // Lock background page scroll while modal is open
+  useEffect(() => {
+    if (!selectedChild) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.body.style.overflow = prevOverflow;
+    };
+  }, [selectedChild]);
 
   // Pre-parse all 16 children lineages
   const parsedBranches: ParsedBranch[] = useMemo(() => {
@@ -95,7 +111,13 @@ export default function FamilyPage() {
     return parsedBranches.reduce((acc, b) => acc + b.totalDescendants, 0);
   }, [parsedBranches]);
 
-  // Main search form submission
+  // Main search handler (supports live typing and submit)
+  const handleMainSearchChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const val = e.target.value;
+    setSearchInput(val);
+    setActiveQuery(val.trim());
+  };
+
   const handleMainSearchSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     setActiveQuery(searchInput.trim());
@@ -198,7 +220,6 @@ export default function FamilyPage() {
     <div className="family-page">
       {/* 1. HERO BANNER */}
       <section className="family-hero-banner">
-        <span className="royal-badge">GENEALOGICAL RECORDS</span>
         <h1>The Sanni Abioye Family Tree</h1>
         <p>
           Historical records of the five generations descended from Pa Sanni
@@ -239,34 +260,59 @@ export default function FamilyPage() {
           </p>
 
           <div className="matriarchs-grid">
-            {wivesAndProgenitor.map((member) => (
-              <div
-                key={member.id}
-                className={`matriarch-card ${
-                  member.id === "progenitor" ? "progenitor" : ""
-                }`}
-              >
-                <div className="matriarch-avatar-ring">
-                  <Image
-                    src={member.image}
-                    alt={member.name}
-                    width={105}
-                    height={105}
-                  />
+            {wivesAndProgenitor.map((member) => {
+              const isSelected =
+                (member.id === "progenitor" && selectedWife === "all") ||
+                (member.id === selectedWife);
+
+              const handleMatriarchClick = () => {
+                if (member.id === "progenitor") {
+                  setSelectedWife("all");
+                } else if (selectedWife === member.id) {
+                  setSelectedWife("all");
+                } else {
+                  setSelectedWife(member.id);
+                }
+              };
+
+              return (
+                <div
+                  key={member.id}
+                  onClick={handleMatriarchClick}
+                  className={`matriarch-card ${
+                    member.id === "progenitor" ? "progenitor" : ""
+                  } ${isSelected ? "selected-matriarch" : ""}`}
+                  title={`Click to filter by ${member.name}`}
+                  role="button"
+                  tabIndex={0}
+                  onKeyDown={(e) => {
+                    if (e.key === "Enter" || e.key === " ") {
+                      handleMatriarchClick();
+                    }
+                  }}
+                >
+                  <div className="matriarch-avatar-ring">
+                    <Image
+                      src={member.image}
+                      alt={member.name}
+                      width={105}
+                      height={105}
+                    />
+                  </div>
+                  <span className="matriarch-role-badge">{member.role}</span>
+                  <h3 className="matriarch-name">{member.name}</h3>
+                  <p style={{ fontSize: "0.82rem", color: "#64748b" }}>
+                    {member.id === "progenitor"
+                      ? "Family Progenitor (All 16)"
+                      : member.id === "wife-1"
+                      ? "Mother of Children 1 to 4"
+                      : member.id === "wife-2"
+                      ? "Mother of Children 5 to 10"
+                      : "Mother of Children 11 to 16"}
+                  </p>
                 </div>
-                <span className="matriarch-role-badge">{member.role}</span>
-                <h3 className="matriarch-name">{member.name}</h3>
-                <p style={{ fontSize: "0.82rem", color: "#64748b" }}>
-                  {member.id === "progenitor"
-                    ? "Family Progenitor"
-                    : member.id === "wife-1"
-                    ? "Mother of Children 1 to 4"
-                    : member.id === "wife-2"
-                    ? "Mother of Children 5 to 10"
-                    : "Mother of Children 11 to 16"}
-                </p>
-              </div>
-            ))}
+              );
+            })}
           </div>
         </section>
 
@@ -278,7 +324,7 @@ export default function FamilyPage() {
               type="text"
               placeholder="Search by relative name (e.g. Mubashir, Ubaidah, Taliat)..."
               value={searchInput}
-              onChange={(e) => setSearchInput(e.target.value)}
+              onChange={handleMainSearchChange}
               className="family-search-input"
             />
             <button type="submit" className="family-search-btn" title="Search">
@@ -461,6 +507,7 @@ export default function FamilyPage() {
               {filteredChildren.map(({ member, subBranches, totalDescendants }) => (
                 <div
                   key={member.id}
+                  onClick={() => handleOpenBranch(member)}
                   style={{
                     border: "1px solid #e2e8f0",
                     borderRadius: "16px",
@@ -471,7 +518,10 @@ export default function FamilyPage() {
                     justifyContent: "space-between",
                     flexWrap: "wrap",
                     gap: "16px",
+                    cursor: "pointer",
+                    transition: "all 0.25s ease",
                   }}
+                  className="hierarchy-branch-row"
                 >
                   <div style={{ display: "flex", alignItems: "center", gap: "18px" }}>
                     <div
@@ -525,11 +575,19 @@ export default function FamilyPage() {
           </section>
         )}
 
-        {/* 6. LINEAGE MODAL */}
-        {selectedChild && activeParsedBranch && (
+      </div>
+
+      {/* 6. LINEAGE MODAL (Portaled to document.body to sit cleanly above header stacking context) */}
+      {mounted &&
+        selectedChild &&
+        activeParsedBranch &&
+        createPortal(
           <div
             className="lineage-modal-overlay"
             onClick={() => setSelectedChild(null)}
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="lineage-modal-heading"
           >
             <div
               className="lineage-modal-box"
@@ -538,30 +596,19 @@ export default function FamilyPage() {
               {/* Modal Header */}
               <div className="lineage-modal-header">
                 <div className="lineage-modal-title-row">
-                  <div
-                    style={{
-                      width: "68px",
-                      height: "68px",
-                      borderRadius: "50%",
-                      overflow: "hidden",
-                      border: "2px solid var(--accent-gold)",
-                      flexShrink: 0,
-                      boxShadow: "0 0 14px rgba(212, 175, 55, 0.35)",
-                    }}
-                  >
+                  <div className="lineage-modal-avatar">
                     <Image
                       src={selectedChild.image}
                       alt={selectedChild.name}
-                      width={68}
-                      height={68}
-                      style={{ objectFit: "cover" }}
+                      width={64}
+                      height={64}
                     />
                   </div>
-                  <div>
-                    <span className="royal-badge" style={{ margin: "0 0 6px", fontSize: "0.7rem", padding: "2px 10px" }}>
+                  <div style={{ minWidth: 0 }}>
+                    <span className="lineage-modal-badge">
                       {selectedChild.role} &bull; PRIMARY BRANCH
                     </span>
-                    <h3 style={{ fontSize: "1.25rem", color: "var(--primary-navy)", margin: 0 }}>
+                    <h3 id="lineage-modal-heading" className="lineage-modal-title">
                       {selectedChild.name}
                     </h3>
                   </div>
@@ -579,32 +626,19 @@ export default function FamilyPage() {
               {/* Modal Body */}
               <div className="lineage-modal-body">
                 {/* Search & Actions Bar inside modal */}
-                <div
-                  style={{
-                    display: "flex",
-                    alignItems: "center",
-                    justifyContent: "space-between",
-                    flexWrap: "wrap",
-                    gap: "14px",
-                    marginBottom: "20px",
-                  }}
-                >
-                  <form onSubmit={handleModalSearchSubmit} style={{ display: "flex", gap: "8px", flex: 1, minWidth: "260px" }}>
+                <div className="lineage-modal-toolbar">
+                  <form onSubmit={handleModalSearchSubmit} className="lineage-modal-search-form">
                     <input
                       type="text"
                       placeholder={`Search in ${selectedChild.name}'s lineage...`}
                       value={modalSearchInput}
-                      onChange={(e) => setModalSearchInput(e.target.value)}
-                      style={{
-                        flex: 1,
-                        padding: "9px 14px",
-                        borderRadius: "8px",
-                        border: "1.5px solid #cbd5e1",
-                        fontSize: "0.88rem",
-                        outline: "none",
+                      onChange={(e) => {
+                        setModalSearchInput(e.target.value);
+                        setModalActiveQuery(e.target.value.trim());
                       }}
+                      className="lineage-modal-search-input"
                     />
-                    <button type="submit" className="family-search-btn" style={{ padding: "9px 16px" }}>
+                    <button type="submit" className="family-search-btn">
                       Search
                     </button>
                     {(modalSearchInput || modalActiveQuery) && (
@@ -612,29 +646,27 @@ export default function FamilyPage() {
                         type="button"
                         onClick={handleClearModalSearch}
                         className="family-search-clear-btn"
-                        style={{ padding: "9px 12px" }}
                       >
                         Clear
                       </button>
                     )}
                   </form>
 
-                  <div style={{ display: "flex", gap: "8px" }}>
-                    <button
-                      className="btn-reader-action"
-                      onClick={handleCopyLineage}
-                      title="Copy complete lineage text to clipboard"
-                    >
-                      {copiedLineage ? "Copied" : "Copy Lineage"}
-                    </button>
-                  </div>
+                  <button
+                    type="button"
+                    className="btn-reader-action"
+                    onClick={handleCopyLineage}
+                    title="Copy complete lineage text to clipboard"
+                  >
+                    {copiedLineage ? "Copied" : "Copy Lineage"}
+                  </button>
                 </div>
 
                 <div
                   style={{
                     fontSize: "0.9rem",
                     color: "#64748b",
-                    marginBottom: "16px",
+                    marginBottom: "14px",
                   }}
                 >
                   {modalActiveQuery ? (
@@ -656,6 +688,7 @@ export default function FamilyPage() {
                         No members matching &quot;{modalActiveQuery}&quot; found in this branch.
                       </p>
                       <button
+                        type="button"
                         onClick={handleClearModalSearch}
                         className="btn-primary-gold"
                         style={{ padding: "6px 14px", fontSize: "0.82rem" }}
@@ -666,21 +699,16 @@ export default function FamilyPage() {
                   ) : (
                     modalFilteredSubBranches.map((sub, idx) => (
                       <div key={idx} className="lineage-subbranch-card">
-                        <div className="subbranch-head">
-                          <div style={{ display: "flex", alignItems: "center", gap: "8px" }}>
-                            <span>{highlightText(sub.head, modalActiveQuery)}</span>
-                          </div>
+                        <div className={`subbranch-head ${sub.members.length > 0 ? "has-children" : ""}`}>
+                          <span>{highlightText(sub.head, modalActiveQuery)}</span>
                           <span
-                            style={{
-                              fontSize: "0.78rem",
-                              background: "var(--gold-subtle)",
-                              color: "var(--gold-deep)",
-                              padding: "2px 8px",
-                              borderRadius: "6px",
-                              fontWeight: 700,
-                            }}
+                            className={`subbranch-count-pill ${
+                              sub.members.length > 0 ? "populated" : "empty"
+                            }`}
                           >
-                            {sub.members.length} Descendants
+                            {sub.members.length === 1
+                              ? "1 Descendant"
+                              : `${sub.members.length} Descendants`}
                           </span>
                         </div>
 
@@ -699,9 +727,9 @@ export default function FamilyPage() {
                 </div>
               </div>
             </div>
-          </div>
+          </div>,
+          document.body
         )}
-      </div>
     </div>
   );
 }
