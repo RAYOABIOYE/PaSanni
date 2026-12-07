@@ -1,0 +1,2888 @@
+/* ==========================================================================
+   PA SANNI ABIOYE FAMILY TREE — DUAL-REGISTER ARCHIVAL DESIGN SYSTEM
+   Register 1: Midnight Navy Ceremonial Crown (#06101F -> #0A1A32)
+   Register 2: Warm Archival Parchment Folio (#F7F3EA / #FFFDFA)
+   Register 3: Dark Gilded Drafting-Table Canvas (#071324)
+   ========================================================================== */
+
+.ft-root {
+  --ft-navy-deep: #06101f;
+  --ft-navy-mid: #0a1a32;
+  --ft-navy-elev: #0f2340;
+  --ft-navy-card: #102442;
+  --ft-navy-ink: #09182d;
+
+  --ft-gold: #d4af37;
+  --ft-gold-bright: #e8cf7f;
+  --ft-gold-brass: #7d5b0b;
+  --ft-gold-brass-hover: #624607;
+  --ft-gold-line: rgba(212, 175, 55, 0.34);
+  --ft-gold-line-soft: rgba(212, 175, 55, 0.18);
+  --ft-gold-tint: rgba(212, 175, 55, 0.1);
+
+  --ft-parchment: #f7f3ea;
+  --ft-parchment-deep: #efe8da;
+  --ft-folio: #fffdfa;
+  --ft-hairline: rgba(9, 24, 45, 0.12);
+  --ft-hairline-strong: rgba(9, 24, 45, 0.22);
+
+  --ft-ink-light: #f7f3ea;
+  --ft-ink-light-muted: #c2cedd;
+  --ft-ink-light-soft: #9bb0ca;
+
+  --ft-ink-dark: #09182d;
+  --ft-ink-body: #363028;
+  --ft-ink-muted: #595144;
+
+  --ft-shadow-folio: 0 1px 2px rgba(9, 24, 45, 0.04),
+    0 10px 28px rgba(9, 24, 45, 0.06);
+  --ft-shadow-lift: 0 4px 10px rgba(9, 24, 45, 0.06),
+    0 18px 36px rgba(9, 24, 45, 0.1);
+  --ft-shadow-drawer: -12px 0 44px rgba(4, 10, 22, 0.38);
+
+  --ft-ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+
+  background-color: var(--ft-parchment);
+  color: var(--ft-ink-body);
+  min-height: calc(100vh - 85px);
+  font-variant-numeric: tabular-nums;
+}
+
+.ft-root ::selection,
+.ft-drawer ::selection,
+.ft-lightbox-shell ::selection {
+  background: rgba(212, 175, 55, 0.28);
+  color: #09182d;
+}
+
+.ft-root input,
+.ft-drawer input {
+  caret-color: #7d5b0b;
+}
+
+.ft-root button,
+.ft-drawer button,
+.ft-lightbox-shell button {
+  font-family: var(--font-sans);
+}
+
+.ft-root :focus-visible,
+.ft-drawer :focus-visible,
+.ft-lightbox-shell :focus-visible {
+  outline: 2px solid #d4af37;
+  outline-offset: 2px;
+}
+
+.ft-mark {
+  background: rgba(212, 175, 55, 0.34);
+  color: inherit;
+  padding: 0 3px;
+  border-radius: 3px;
+  font-weight: 600;
+}
+
+/* ==========================================================================
+   PORTRAIT FRAME & ENGRAVED DYNASTY MONOGRAM MEDALLION
+   ========================================================================== */
+.ft-portrait {
+  position: relative;
+  flex-shrink: 0;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border: 1px solid rgba(212, 175, 55, 0.45);
+}
+
+.ft-portrait--xs {
+  width: 44px;
+  height: 44px;
+}
+
+.ft-portrait--sm {
+  width: 58px;
+  height: 58px;
+}
+
+.ft-portrait--md {
+  width: 80px;
+  height: 80px;
+}
+
+.ft-portrait--lg {
+  width: 96px;
+  height: 96px;
+}
+
+.ft-portrait--progenitor {
+  width: 118px;
+  height: 118px;
+  border-width: 1.5px;
+  border-color: rgba(232, 207, 127, 0.72);
+  padding: 4px;
+  background: rgba(212, 175, 55, 0.08);
+}
+
+.ft-portrait-inner {
+  width: 100%;
+  height: 100%;
+  border-radius: 999px;
+  overflow: hidden;
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+/* Studio-lit radial museum backdrops for transparent PNG cutouts */
+.ft-portrait--cutout.ft-portrait--dark .ft-portrait-inner {
+  background: radial-gradient(
+    circle at 50% 34%,
+    #253d61 0%,
+    #12243f 62%,
+    #0a1629 100%
+  );
+}
+
+.ft-portrait--cutout.ft-portrait--light .ft-portrait-inner {
+  background: radial-gradient(
+    circle at 50% 30%,
+    #f3ece0 0%,
+    #e5d8c2 68%,
+    #d5c3a5 100%
+  );
+}
+
+.ft-portrait--photo .ft-portrait-inner {
+  background: #0d1d35;
+}
+
+.ft-portrait-img {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.ft-portrait-img--photo {
+  object-fit: cover;
+  object-position: 50% 18%;
+}
+
+.ft-portrait-img--cutout {
+  object-fit: contain;
+  object-position: center bottom;
+  padding-top: 6%;
+}
+
+/* Bespoke Engraved Dynasty Monogram Medallion */
+.ft-portrait--monogram.ft-portrait--dark {
+  background: radial-gradient(circle at 50% 35%, #162b4b 0%, #0a182e 85%);
+  color: #e8cf7f;
+  border-color: rgba(212, 175, 55, 0.55);
+}
+
+.ft-portrait--monogram.ft-portrait--light {
+  background: radial-gradient(circle at 50% 35%, #faf6ee 0%, #ebe1ce 88%);
+  color: #7d5b0b;
+  border-color: rgba(125, 91, 11, 0.35);
+}
+
+.ft-monogram-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.ft-monogram-letters {
+  position: relative;
+  z-index: 1;
+  font-family: var(--font-royal);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  line-height: 1;
+}
+
+.ft-portrait--xs .ft-monogram-letters {
+  font-size: 0.78rem;
+}
+
+.ft-portrait--sm .ft-monogram-letters {
+  font-size: 0.96rem;
+}
+
+.ft-portrait--md .ft-monogram-letters {
+  font-size: 1.25rem;
+}
+
+.ft-portrait--lg .ft-monogram-letters {
+  font-size: 1.45rem;
+}
+
+/* ==========================================================================
+   REGISTER 1 — MIDNIGHT NAVY CEREMONIAL CROWN
+   ========================================================================== */
+.ft-crown {
+  background: radial-gradient(
+      ellipse 70% 55% at 50% 14%,
+      rgba(26, 54, 96, 0.58) 0%,
+      transparent 72%
+    ),
+    linear-gradient(180deg, var(--ft-navy-deep) 0%, var(--ft-navy-mid) 100%);
+  color: var(--ft-ink-light);
+  padding: 56px 24px 52px;
+  border-bottom: 1px solid var(--ft-gold-line);
+  position: relative;
+}
+
+.ft-crown-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.ft-masthead {
+  text-align: center;
+  max-width: 780px;
+  margin: 0 auto 40px;
+}
+
+.ft-masthead-title {
+  font-family: var(--font-serif);
+  font-size: clamp(2.25rem, 4.4vw, 3.55rem);
+  font-weight: 700;
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+  color: var(--ft-ink-light);
+  text-wrap: balance;
+  margin: 0 0 14px;
+}
+
+.ft-masthead-lead {
+  font-size: clamp(0.98rem, 1.5vw, 1.08rem);
+  line-height: 1.65;
+  color: var(--ft-ink-light-muted);
+  max-width: 60ch;
+  margin: 0 auto 24px;
+}
+
+/* Inline Archival Telemetry Strip + Original Chart Trigger */
+.ft-telemetry-row {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 18px 24px;
+  padding: 12px 22px;
+  border-top: 1px solid var(--ft-gold-line-soft);
+  border-bottom: 1px solid var(--ft-gold-line-soft);
+}
+
+.ft-telemetry-list {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px 20px;
+  margin: 0;
+}
+
+.ft-telemetry-item {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.ft-telemetry-item dt {
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ft-ink-light-soft);
+  font-weight: 500;
+}
+
+.ft-telemetry-item dd {
+  font-family: var(--font-royal);
+  font-size: 0.94rem;
+  font-weight: 700;
+  color: var(--ft-gold-bright);
+  margin: 0;
+}
+
+.ft-telemetry-sep {
+  width: 1px;
+  height: 16px;
+  background: var(--ft-gold-line);
+}
+
+.ft-chart-trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 14px;
+  border-radius: 6px;
+  background: rgba(212, 175, 55, 0.1);
+  border: 1px solid rgba(212, 175, 55, 0.42);
+  color: var(--ft-gold-bright);
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease,
+    color 0.2s ease;
+}
+
+.ft-chart-trigger:hover {
+  background: rgba(212, 175, 55, 0.2);
+  border-color: var(--ft-gold-bright);
+  color: #ffffff;
+}
+
+/* Progenitor Monument Apex */
+.ft-apex-pedigree {
+  max-width: 1080px;
+  margin: 0 auto;
+}
+
+.ft-progenitor-wrap {
+  display: flex;
+  justify-content: center;
+}
+
+.ft-progenitor-monument {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  text-align: left;
+  padding: 20px 30px;
+  border-radius: 14px;
+  background: linear-gradient(
+    180deg,
+    rgba(19, 39, 71, 0.92) 0%,
+    rgba(10, 24, 46, 0.96) 100%
+  );
+  border: 1px solid rgba(212, 175, 55, 0.45);
+  box-shadow: 0 14px 36px rgba(2, 7, 16, 0.42);
+  color: var(--ft-ink-light);
+  cursor: pointer;
+  transition: border-color 0.25s ease, transform 0.25s var(--ft-ease-out),
+    background-color 0.25s ease;
+  max-width: 520px;
+  width: 100%;
+}
+
+.ft-progenitor-monument:hover {
+  border-color: var(--ft-gold-bright);
+  transform: translateY(-2px);
+}
+
+.ft-progenitor-monument.is-active {
+  border-color: var(--ft-gold-bright);
+}
+
+.ft-progenitor-meta {
+  min-width: 0;
+}
+
+.ft-progenitor-years {
+  display: inline-block;
+  font-family: var(--font-royal);
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: var(--ft-gold-bright);
+  margin-bottom: 4px;
+}
+
+.ft-progenitor-name {
+  font-family: var(--font-serif);
+  font-size: 1.55rem;
+  font-weight: 700;
+  line-height: 1.2;
+  color: #ffffff;
+  margin: 0 0 4px;
+}
+
+.ft-progenitor-epithet {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 0.92rem;
+  color: var(--ft-ink-light-muted);
+  margin: 0 0 8px;
+}
+
+.ft-progenitor-scope {
+  font-size: 0.76rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ft-ink-light-soft);
+  font-weight: 600;
+}
+
+/* SVG Orthogonal Golden Lineage Connectors */
+.ft-crown-connectors {
+  height: 68px;
+  width: 100%;
+  display: block;
+}
+
+.ft-crown-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.ft-stem-line {
+  fill: none;
+  stroke: rgba(212, 175, 55, 0.5);
+  stroke-width: 1.5;
+  vector-effect: non-scaling-stroke;
+  transition: stroke 0.25s ease, stroke-opacity 0.25s ease;
+}
+
+.ft-stem-line--primary,
+.ft-stem-line.is-lit {
+  stroke: rgba(232, 207, 127, 0.85);
+}
+
+.ft-stem-line.is-dim {
+  stroke: rgba(212, 175, 55, 0.22);
+}
+
+.ft-stem-node {
+  fill: #e8cf7f;
+}
+
+.ft-crown-mobile-stem {
+  display: none;
+}
+
+/* 3 Maternal House Pedestals */
+.ft-houses-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.ft-house-pedestal {
+  text-align: left;
+  padding: 18px 20px;
+  border-radius: 12px;
+  background: rgba(15, 35, 64, 0.72);
+  border: 1px solid rgba(212, 175, 55, 0.24);
+  color: var(--ft-ink-light);
+  cursor: pointer;
+  transition: border-color 0.25s ease, background-color 0.25s ease,
+    transform 0.25s var(--ft-ease-out), opacity 0.25s ease;
+}
+
+.ft-house-pedestal:hover {
+  border-color: rgba(232, 207, 127, 0.65);
+  background: rgba(20, 44, 79, 0.9);
+  transform: translateY(-2px);
+}
+
+.ft-house-pedestal.is-selected {
+  background: rgba(24, 52, 92, 0.96);
+  border-color: var(--ft-gold-bright);
+  box-shadow: 0 10px 26px rgba(2, 7, 16, 0.36);
+}
+
+.ft-house-pedestal.is-dimmed {
+  opacity: 0.62;
+}
+
+.ft-house-pedestal.is-dimmed:hover {
+  opacity: 1;
+}
+
+.ft-house-pedestal-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-bottom: 12px;
+  margin-bottom: 12px;
+  border-bottom: 1px solid rgba(212, 175, 55, 0.16);
+}
+
+.ft-house-roman {
+  font-family: var(--font-royal);
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ft-gold-bright);
+}
+
+.ft-house-range {
+  font-size: 0.76rem;
+  color: var(--ft-ink-light-soft);
+  font-weight: 500;
+}
+
+.ft-house-pedestal-body {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.ft-house-pedestal-info {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.ft-house-pedestal-name {
+  font-family: var(--font-serif);
+  font-size: 1.08rem;
+  font-weight: 700;
+  color: #ffffff;
+  margin: 0;
+  line-height: 1.25;
+}
+
+.ft-house-pedestal-epithet {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 0.84rem;
+  color: var(--ft-gold-bright);
+}
+
+.ft-house-pedestal-stats {
+  font-size: 0.78rem;
+  color: var(--ft-ink-light-muted);
+  margin-top: 2px;
+}
+
+/* ==========================================================================
+   STICKY ANCESTRY COMMAND BAR
+   ========================================================================== */
+.ft-command-bar-shell {
+  position: sticky;
+  top: 85px;
+  z-index: 60;
+  background: rgba(255, 253, 250, 0.96);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--ft-hairline-strong);
+  box-shadow: 0 6px 20px rgba(9, 24, 45, 0.05);
+}
+
+.ft-command-bar {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 14px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.ft-search-cluster {
+  position: relative;
+  flex: 1 1 360px;
+  min-width: 260px;
+}
+
+.ft-search-field {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.ft-search-icon {
+  position: absolute;
+  left: 14px;
+  color: var(--ft-ink-muted);
+  pointer-events: none;
+}
+
+.ft-search-input {
+  width: 100%;
+  height: 44px;
+  padding: 0 42px 0 42px;
+  border-radius: 8px;
+  border: 1px solid var(--ft-hairline-strong);
+  background: #ffffff;
+  color: var(--ft-ink-dark);
+  font-size: 0.92rem;
+  font-family: var(--font-sans);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.ft-search-input::placeholder {
+  color: var(--ft-ink-muted);
+}
+
+.ft-search-input:focus {
+  outline: none;
+  border-color: var(--ft-gold-brass);
+  box-shadow: 0 0 0 3px rgba(125, 91, 11, 0.14);
+}
+
+.ft-search-kbd {
+  position: absolute;
+  right: 12px;
+  padding: 2px 7px;
+  border-radius: 4px;
+  border: 1px solid var(--ft-hairline-strong);
+  background: var(--ft-parchment);
+  color: var(--ft-ink-muted);
+  font-size: 0.74rem;
+  font-weight: 600;
+  font-family: var(--font-sans);
+  pointer-events: none;
+}
+
+.ft-search-clear {
+  position: absolute;
+  right: 6px;
+  width: 34px;
+  height: 34px;
+  border: none;
+  background: transparent;
+  color: var(--ft-ink-muted);
+  border-radius: 6px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.ft-search-clear:hover {
+  background: var(--ft-parchment);
+  color: var(--ft-ink-dark);
+}
+
+/* 5-Generation Ancestry Path Search Popover */
+.ft-search-popover {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  right: 0;
+  background: #fffdfa;
+  border: 1px solid var(--ft-hairline-strong);
+  border-radius: 12px;
+  box-shadow: 0 16px 42px rgba(9, 24, 45, 0.16);
+  overflow: hidden;
+  z-index: 80;
+}
+
+.ft-search-popover-header {
+  padding: 10px 16px;
+  background: var(--ft-parchment);
+  border-bottom: 1px solid var(--ft-hairline);
+  font-size: 0.8rem;
+  color: var(--ft-ink-muted);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.ft-inline-link-btn {
+  border: none;
+  background: none;
+  color: var(--ft-gold-brass);
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.ft-search-results-list {
+  list-style: none;
+  margin: 0;
+  padding: 6px;
+  max-height: 360px;
+  overflow-y: auto;
+}
+
+.ft-search-result-btn {
+  width: 100%;
+  text-align: left;
+  padding: 10px 12px;
+  border: none;
+  border-radius: 8px;
+  background: transparent;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  transition: background-color 0.15s ease;
+}
+
+.ft-search-result-btn:hover,
+.ft-search-result-btn.is-highlighted {
+  background: var(--ft-parchment);
+}
+
+.ft-search-result-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.ft-search-result-name {
+  font-weight: 600;
+  font-size: 0.94rem;
+  color: var(--ft-ink-dark);
+}
+
+.ft-search-gen-tag {
+  font-size: 0.73rem;
+  font-weight: 600;
+  color: var(--ft-gold-brass);
+  white-space: nowrap;
+}
+
+.ft-search-path {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px;
+  font-size: 0.77rem;
+  line-height: 1.35;
+}
+
+.ft-path-ancestor {
+  color: var(--ft-ink-muted);
+}
+
+.ft-path-chevron {
+  color: rgba(125, 91, 11, 0.65);
+  flex-shrink: 0;
+}
+
+.ft-path-leaf {
+  color: var(--ft-ink-dark);
+  font-weight: 600;
+}
+
+/* House Filters & View Switcher */
+.ft-controls-right {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.ft-house-filters {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px;
+  background: var(--ft-parchment);
+  border: 1px solid var(--ft-hairline);
+  border-radius: 8px;
+}
+
+.ft-filter-pill {
+  height: 36px;
+  padding: 0 12px;
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--ft-ink-body);
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 0.18s ease, color 0.18s ease;
+}
+
+.ft-filter-pill:hover {
+  color: var(--ft-ink-dark);
+  background: rgba(9, 24, 45, 0.05);
+}
+
+.ft-filter-pill.is-active {
+  background: var(--ft-navy-ink);
+  color: #ffffff;
+}
+
+.ft-view-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px;
+  background: var(--ft-parchment);
+  border: 1px solid var(--ft-hairline);
+  border-radius: 8px;
+}
+
+.ft-view-tab {
+  height: 36px;
+  padding: 0 13px;
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--ft-ink-body);
+  font-size: 0.82rem;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 0.18s ease, color 0.18s ease;
+}
+
+.ft-view-tab:hover {
+  color: var(--ft-ink-dark);
+}
+
+.ft-view-tab.is-active {
+  background: #ffffff;
+  color: var(--ft-ink-dark);
+  box-shadow: 0 1px 3px rgba(9, 24, 45, 0.12);
+}
+
+/* ==========================================================================
+   REGISTER 2 — WARM ARCHIVAL PARCHMENT PEDIGREE FOLIO
+   ========================================================================== */
+.ft-folio-shell {
+  background: var(--ft-parchment);
+  padding: 48px 24px 88px;
+}
+
+.ft-folio-container {
+  max-width: 1240px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 56px;
+}
+
+.ft-house-chapter {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.ft-house-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--ft-hairline-strong);
+}
+
+.ft-house-header-left {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.ft-house-seal {
+  width: 36px;
+  height: 36px;
+  border-radius: 6px;
+  background: var(--ft-navy-ink);
+  color: var(--ft-gold-bright);
+  font-family: var(--font-royal);
+  font-size: 0.88rem;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.ft-house-title {
+  font-family: var(--font-serif);
+  font-size: clamp(1.4rem, 2.2vw, 1.8rem);
+  font-weight: 700;
+  color: var(--ft-ink-dark);
+  line-height: 1.2;
+  margin: 0;
+}
+
+.ft-house-title-epithet {
+  font-style: italic;
+  font-weight: 500;
+  color: var(--ft-gold-brass);
+}
+
+.ft-house-subtitle {
+  font-size: 0.86rem;
+  color: var(--ft-ink-muted);
+  margin: 3px 0 0;
+}
+
+.ft-house-header-metrics {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.84rem;
+  color: var(--ft-ink-muted);
+}
+
+.ft-house-header-metrics strong {
+  color: var(--ft-ink-dark);
+  font-weight: 700;
+}
+
+.ft-dot-sep {
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: var(--ft-gold-brass);
+}
+
+/* Architectural Brass Spine Connecting House to Branches */
+.ft-house-spine-wrap {
+  position: relative;
+  padding-left: 24px;
+  border-left: 1px solid rgba(125, 91, 11, 0.32);
+}
+
+.ft-branches-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(292px, 1fr));
+  gap: 22px;
+}
+
+.ft-branch-plate {
+  position: relative;
+  display: flex;
+}
+
+.ft-branch-plate-trigger {
+  width: 100%;
+  text-align: left;
+  background: var(--ft-folio);
+  border: 1px solid var(--ft-hairline);
+  border-radius: 12px;
+  padding: 20px 22px 18px;
+  box-shadow: var(--ft-shadow-folio);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  cursor: pointer;
+  transition: border-color 0.25s ease, transform 0.28s var(--ft-ease-out),
+    box-shadow 0.28s var(--ft-ease-out);
+}
+
+.ft-branch-plate-trigger:hover {
+  border-color: rgba(125, 91, 11, 0.52);
+  transform: translateY(-3px);
+  box-shadow: var(--ft-shadow-lift);
+}
+
+.ft-plate-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--ft-hairline);
+}
+
+.ft-plate-ordinal {
+  font-family: var(--font-royal);
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: var(--ft-gold-brass);
+}
+
+.ft-plate-count {
+  font-size: 0.78rem;
+  color: var(--ft-ink-muted);
+  font-weight: 500;
+}
+
+.ft-plate-identity {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.ft-plate-names {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.ft-plate-name {
+  font-family: var(--font-serif);
+  font-size: 1.12rem;
+  font-weight: 700;
+  color: var(--ft-ink-dark);
+  line-height: 1.28;
+  margin: 0;
+}
+
+.ft-plate-epithet {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 0.86rem;
+  color: var(--ft-gold-brass);
+}
+
+.ft-plate-role {
+  font-size: 0.78rem;
+  color: var(--ft-ink-muted);
+  font-weight: 500;
+}
+
+/* Gen 3 Secondary Heads Preview inside Folio Plate */
+.ft-plate-preview {
+  padding-top: 12px;
+  border-top: 1px solid var(--ft-hairline);
+  flex: 1;
+}
+
+.ft-plate-heads-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.ft-plate-head-item {
+  display: flex;
+  align-items: baseline;
+  gap: 7px;
+  font-size: 0.83rem;
+  line-height: 1.4;
+  color: var(--ft-ink-body);
+}
+
+.ft-plate-head-roman {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 0.8rem;
+  color: var(--ft-gold-brass);
+  min-width: 18px;
+}
+
+.ft-plate-head-name {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ft-plate-more {
+  display: inline-block;
+  margin-top: 7px;
+  font-size: 0.77rem;
+  font-weight: 600;
+  color: var(--ft-ink-muted);
+}
+
+.ft-plate-footer {
+  padding-top: 12px;
+  border-top: 1px solid var(--ft-hairline);
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+}
+
+.ft-plate-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--ft-ink-dark);
+  transition: color 0.2s ease;
+}
+
+.ft-plate-arrow {
+  transition: transform 0.22s var(--ft-ease-out);
+}
+
+.ft-branch-plate-trigger:hover .ft-plate-cta {
+  color: var(--ft-gold-brass);
+}
+
+.ft-branch-plate-trigger:hover .ft-plate-arrow {
+  transform: translateX(3px);
+}
+
+/* Empty State */
+.ft-empty-folio {
+  text-align: center;
+  padding: 56px 24px;
+  background: var(--ft-folio);
+  border: 1px solid var(--ft-hairline-strong);
+  border-radius: 12px;
+  max-width: 560px;
+  margin: 0 auto;
+}
+
+.ft-empty-folio h2 {
+  font-family: var(--font-serif);
+  font-size: 1.35rem;
+  color: var(--ft-ink-dark);
+  margin: 0 0 8px;
+}
+
+.ft-empty-folio p {
+  font-size: 0.94rem;
+  color: var(--ft-ink-muted);
+  margin: 0 0 20px;
+}
+
+.ft-btn-navy {
+  height: 42px;
+  padding: 0 20px;
+  border-radius: 8px;
+  border: none;
+  background: var(--ft-navy-ink);
+  color: #ffffff;
+  font-size: 0.88rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.ft-btn-navy:hover {
+  background: #142c50;
+}
+
+/* ==========================================================================
+   REGISTER 3 — DARK GILDED DRAFTING-TABLE INTERACTIVE TREE CANVAS
+   ========================================================================== */
+.ft-canvas-shell {
+  padding: 28px 24px 72px;
+  scroll-margin-top: 168px;
+  background: var(--ft-parchment);
+}
+
+.ft-canvas-viewport {
+  max-width: 1320px;
+  margin: 0 auto;
+  height: min(76vh, 760px);
+  min-height: 540px;
+  border-radius: 14px;
+  background-color: #071324;
+  background-image: radial-gradient(
+    rgba(212, 175, 55, 0.14) 1px,
+    transparent 1px
+  );
+  background-size: 28px 28px;
+  border: 1px solid rgba(212, 175, 55, 0.34);
+  box-shadow: 0 18px 46px rgba(6, 16, 31, 0.22);
+  position: relative;
+  overflow: hidden;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  outline: none;
+}
+
+.ft-canvas-viewport.is-dragging {
+  cursor: grabbing;
+}
+
+.ft-canvas-stage {
+  position: absolute;
+  top: 0;
+  left: 0;
+  transform-origin: 0 0;
+  will-change: transform;
+}
+
+.ft-canvas-edges {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.ft-tree-edge {
+  fill: none;
+  stroke-linecap: round;
+}
+
+.ft-tree-edge--primary {
+  stroke: rgba(232, 207, 127, 0.78);
+  stroke-width: 2;
+}
+
+.ft-tree-edge--secondary {
+  stroke: rgba(212, 175, 55, 0.5);
+  stroke-width: 1.6;
+}
+
+.ft-tree-edge--sub {
+  stroke: rgba(232, 207, 127, 0.52);
+  stroke-width: 1.4;
+}
+
+.ft-tree-edge--leaf {
+  stroke: rgba(232, 207, 127, 0.44);
+  stroke-width: 1.25;
+  stroke-dasharray: 4 3;
+}
+
+/* Tree Nodes (Left-to-Right 5-Column Pedigree) */
+.ft-node {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  border-radius: 10px;
+  color: var(--ft-ink-light);
+  text-align: left;
+}
+
+.ft-node--progenitor {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 16px;
+  background: #102442;
+  border: 1.5px solid #e8cf7f;
+  box-shadow: 0 12px 28px rgba(2, 8, 18, 0.5);
+  cursor: pointer;
+}
+
+.ft-node--house {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  background: #0e203b;
+  border: 1px solid rgba(212, 175, 55, 0.42);
+  box-shadow: 0 10px 24px rgba(2, 8, 18, 0.42);
+  cursor: pointer;
+}
+
+.ft-node--house:hover,
+.ft-node--house.is-expanded {
+  border-color: #e8cf7f;
+  background: #142c50;
+}
+
+.ft-node--branch-lr {
+  display: flex;
+  align-items: stretch;
+  background: rgba(15, 34, 62, 0.94);
+  border: 1px solid rgba(212, 175, 55, 0.3);
+  box-shadow: 0 8px 20px rgba(2, 8, 18, 0.36);
+  overflow: hidden;
+}
+
+.ft-node--branch-lr:hover,
+.ft-node--branch-lr.is-focused,
+.ft-node--branch-lr.is-expanded {
+  border-color: #e8cf7f;
+  background: #142c50;
+}
+
+.ft-node-branch-main {
+  flex: 1;
+  min-width: 0;
+  padding: 11px 10px 11px 12px;
+  border: none;
+  background: transparent;
+  color: inherit;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.ft-node-dossier-pill {
+  flex-shrink: 0;
+  padding: 0 10px;
+  border: none;
+  border-left: 1px solid rgba(212, 175, 55, 0.24);
+  background: rgba(212, 175, 55, 0.14);
+  color: #f3dc8b;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background-color 0.16s ease, color 0.16s ease;
+}
+
+.ft-node-dossier-pill:hover {
+  background: rgba(212, 175, 55, 0.28);
+  color: #ffffff;
+}
+
+.ft-node-chevron {
+  color: #9bb0ca;
+  flex-shrink: 0;
+  transition: color 0.18s ease, transform 0.18s ease;
+}
+
+.ft-node-chevron.is-active {
+  color: #f3dc8b;
+  transform: translateX(2px);
+}
+
+.ft-node--sub-lr {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  background: #0d1f3a;
+  border: 1px solid rgba(212, 175, 55, 0.34);
+  box-shadow: 0 6px 16px rgba(2, 8, 18, 0.34);
+  cursor: pointer;
+}
+
+.ft-node--sub-lr:hover,
+.ft-node--sub-lr.is-expanded {
+  border-color: #f3dc8b;
+  background: #163058;
+}
+
+.ft-node-sub-title {
+  font-family: var(--font-serif);
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: #ffffff;
+  line-height: 1.25;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ft-node--leaf {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 9px 13px;
+  background: #0a182e;
+  border: 1px solid rgba(212, 175, 55, 0.28);
+  cursor: pointer;
+}
+
+.ft-node--leaf:hover,
+.ft-node--leaf.is-focused {
+  border-color: #f3dc8b;
+  background: #152e54;
+}
+
+.ft-node-leaf-letter {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 0.8rem;
+  color: #e8cf7f;
+  flex-shrink: 0;
+  min-width: 16px;
+}
+
+.ft-node-leaf-name {
+  flex: 1;
+  min-width: 0;
+  font-size: 0.84rem;
+  font-weight: 500;
+  color: #f7f3ea;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ft-node-text {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.ft-node-meta {
+  font-family: var(--font-royal);
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #e8cf7f;
+}
+
+.ft-node-title {
+  font-family: var(--font-serif);
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: #ffffff;
+  line-height: 1.24;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ft-node-sub {
+  font-size: 0.73rem;
+  color: var(--ft-ink-light-muted);
+}
+
+.ft-node-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding-top: 8px;
+  border-top: 1px solid rgba(212, 175, 55, 0.16);
+}
+
+.ft-node-action-btn {
+  flex: 1;
+  height: 34px;
+  padding: 0 9px;
+  border-radius: 6px;
+  border: 1px solid rgba(212, 175, 55, 0.28);
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--ft-ink-light);
+  font-size: 0.74rem;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.ft-canvas-viewport--fullscreen .ft-node-action-btn {
+  height: 38px;
+  font-size: 0.76rem;
+}
+
+/* Fullscreen Spatial Map Portal & Camera Glide */
+.ft-canvas-fullscreen-portal {
+  position: fixed;
+  inset: 0;
+  z-index: 2600;
+  background: #071324;
+  display: flex;
+  flex-direction: column;
+}
+
+.ft-canvas-viewport--fullscreen {
+  max-width: none;
+  width: 100%;
+  height: 100dvh;
+  min-height: 100dvh;
+  border-radius: 0;
+  border: none;
+  box-shadow: none;
+}
+
+.ft-canvas-stage.is-gliding {
+  transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Active-Lineage Golden Trail Illumination */
+.ft-tree-edge {
+  transition: stroke 0.25s ease, stroke-width 0.25s ease, opacity 0.25s ease;
+}
+
+.ft-tree-edge.is-trail-lit {
+  stroke: #f3dc8b;
+  stroke-width: 2.6;
+  opacity: 1;
+}
+
+.ft-tree-edge.is-trail-dim {
+  opacity: 0.22;
+}
+
+.ft-node {
+  transition: opacity 0.25s ease, border-color 0.2s ease,
+    background-color 0.2s ease;
+}
+
+.ft-node.is-trail-dim {
+  opacity: 0.42;
+}
+
+.ft-node.is-trail-node {
+  opacity: 1;
+  border-color: #f3dc8b;
+}
+
+/* Guided House Camera Dock */
+.ft-camera-dock {
+  position: absolute;
+  bottom: 16px;
+  left: 16px;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px;
+  border-radius: 10px;
+  background: rgba(6, 16, 31, 0.9);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(212, 175, 55, 0.32);
+  max-width: calc(100% - 210px);
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.ft-camera-pill {
+  height: 36px;
+  padding: 0 12px;
+  border-radius: 6px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: #c2cedd;
+  font-size: 0.78rem;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 0.16s ease, color 0.16s ease,
+    border-color 0.16s ease;
+}
+
+.ft-camera-pill:hover {
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.ft-camera-pill.is-active {
+  background: rgba(212, 175, 55, 0.2);
+  border-color: rgba(232, 207, 127, 0.65);
+  color: #f3dc8b;
+}
+
+/* ==========================================================================
+   MOBILE ADAPTIVE VERTICAL INTERACTIVE BRANCHING TREE (< 768px)
+   ========================================================================== */
+.ft-mtree-shell {
+  padding: 20px 14px 56px;
+  background: var(--ft-parchment);
+}
+
+.ft-mtree-frame {
+  background-color: #071324;
+  background-image: radial-gradient(
+    rgba(212, 175, 55, 0.12) 1px,
+    transparent 1px
+  );
+  background-size: 26px 26px;
+  border: 1px solid rgba(212, 175, 55, 0.34);
+  border-radius: 14px;
+  padding: 16px 14px 22px;
+  color: #f7f3ea;
+  box-shadow: 0 14px 36px rgba(6, 16, 31, 0.2);
+}
+
+.ft-mtree-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-bottom: 14px;
+  margin-bottom: 16px;
+  border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+}
+
+.ft-mtree-map-btn {
+  height: 42px;
+  padding: 0 14px;
+  border-radius: 8px;
+  border: 1px solid rgba(232, 207, 127, 0.58);
+  background: rgba(212, 175, 55, 0.16);
+  color: #f3dc8b;
+  font-size: 0.82rem;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+}
+
+.ft-mtree-map-btn:hover {
+  background: rgba(212, 175, 55, 0.26);
+  color: #ffffff;
+}
+
+.ft-mtree-toggle-btn {
+  height: 42px;
+  padding: 0 12px;
+  border-radius: 8px;
+  border: 1px solid rgba(212, 175, 55, 0.26);
+  background: rgba(255, 255, 255, 0.04);
+  color: #c2cedd;
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.ft-mtree-progenitor {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px;
+  border-radius: 10px;
+  background: #102442;
+  border: 1px solid rgba(232, 207, 127, 0.65);
+}
+
+.ft-mtree-progenitor-info {
+  min-width: 0;
+}
+
+.ft-mtree-meta {
+  display: block;
+  font-family: var(--font-royal);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: #e8cf7f;
+  margin-bottom: 2px;
+}
+
+.ft-mtree-progenitor-name {
+  font-family: var(--font-serif);
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: #ffffff;
+  margin: 0;
+  line-height: 1.2;
+}
+
+.ft-mtree-progenitor-sub {
+  font-size: 0.76rem;
+  color: #c2cedd;
+  margin: 3px 0 0;
+}
+
+.ft-mtree-trunk {
+  width: 1px;
+  height: 20px;
+  margin-left: 24px;
+  background: rgba(232, 207, 127, 0.72);
+}
+
+/* Houses Rail */
+.ft-mtree-houses {
+  list-style: none;
+  margin: 0;
+  padding: 0 0 0 16px;
+  margin-left: 8px;
+  border-left: 1px solid rgba(212, 175, 55, 0.45);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.ft-mtree-house-item {
+  position: relative;
+}
+
+.ft-mtree-house-item::before {
+  content: "";
+  position: absolute;
+  left: -16px;
+  top: 28px;
+  width: 16px;
+  height: 1px;
+  background: rgba(212, 175, 55, 0.45);
+}
+
+.ft-mtree-house-trigger {
+  width: 100%;
+  min-height: 58px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid rgba(212, 175, 55, 0.28);
+  background: rgba(16, 36, 66, 0.84);
+  color: #f7f3ea;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.ft-mtree-house-item.is-open > .ft-mtree-house-trigger {
+  border-color: rgba(232, 207, 127, 0.65);
+  background: #132a4d;
+}
+
+.ft-mtree-house-seal {
+  width: 26px;
+  height: 26px;
+  border-radius: 5px;
+  background: rgba(212, 175, 55, 0.16);
+  color: #e8cf7f;
+  font-family: var(--font-royal);
+  font-size: 0.74rem;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.ft-mtree-house-text {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.ft-mtree-house-title {
+  font-family: var(--font-serif);
+  font-size: 0.96rem;
+  font-weight: 700;
+  color: #ffffff;
+  line-height: 1.25;
+}
+
+.ft-mtree-house-epithet {
+  font-style: italic;
+  font-weight: 500;
+  color: #e8cf7f;
+}
+
+.ft-mtree-house-sub {
+  font-size: 0.74rem;
+  color: #c2cedd;
+}
+
+.ft-mtree-chevron {
+  color: #e8cf7f;
+  flex-shrink: 0;
+  transition: transform 0.22s var(--ft-ease-out);
+}
+
+.ft-mtree-chevron.is-rotated {
+  transform: rotate(180deg);
+}
+
+/* Primary Branches Rail */
+.ft-mtree-branches {
+  list-style: none;
+  margin: 10px 0 4px 14px;
+  padding: 0 0 0 14px;
+  border-left: 1px solid rgba(212, 175, 55, 0.36);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.ft-mtree-branch-item {
+  position: relative;
+}
+
+.ft-mtree-branch-item::before {
+  content: "";
+  position: absolute;
+  left: -14px;
+  top: 30px;
+  width: 14px;
+  height: 1px;
+  background: rgba(212, 175, 55, 0.36);
+}
+
+.ft-mtree-branch-row {
+  display: flex;
+  align-items: stretch;
+  gap: 6px;
+}
+
+.ft-mtree-branch-expand {
+  flex: 1;
+  min-width: 0;
+  min-height: 60px;
+  padding: 9px 10px;
+  border-radius: 9px;
+  border: 1px solid rgba(212, 175, 55, 0.24);
+  background: rgba(12, 28, 52, 0.9);
+  color: #f7f3ea;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.ft-mtree-branch-item.is-open .ft-mtree-branch-expand,
+.ft-mtree-branch-item.is-focused .ft-mtree-branch-expand {
+  border-color: #e8cf7f;
+  background: #142c50;
+}
+
+.ft-mtree-branch-text {
+  flex: 1;
+  min-width: 0;
+  padding-right: 6px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.ft-mtree-branch-ordinal {
+  font-size: 0.7rem;
+  color: #e8cf7f;
+  font-weight: 600;
+}
+
+.ft-mtree-branch-name {
+  font-family: var(--font-serif);
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: #ffffff;
+  line-height: 1.25;
+}
+
+.ft-mtree-dossier-btn {
+  flex-shrink: 0;
+  min-width: 78px;
+  min-height: 44px;
+  padding: 0 10px;
+  border-radius: 9px;
+  border: 1px solid rgba(232, 207, 127, 0.48);
+  background: rgba(212, 175, 55, 0.16);
+  color: #f3dc8b;
+  font-size: 0.76rem;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  cursor: pointer;
+}
+
+.ft-mtree-dossier-btn:hover {
+  background: rgba(212, 175, 55, 0.28);
+  color: #ffffff;
+}
+
+/* Inline Gen 3 Sub-branches */
+.ft-mtree-subs {
+  list-style: none;
+  margin: 8px 0 4px 14px;
+  padding: 0 0 0 14px;
+  border-left: 1px dashed rgba(232, 207, 127, 0.36);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.ft-mtree-sub-item {
+  position: relative;
+}
+
+.ft-mtree-sub-item::before {
+  content: "";
+  position: absolute;
+  left: -14px;
+  top: 22px;
+  width: 14px;
+  height: 1px;
+  background: rgba(232, 207, 127, 0.32);
+}
+
+.ft-mtree-sub-btn {
+  width: 100%;
+  min-height: 44px;
+  padding: 8px 12px;
+  border-radius: 8px;
+  border: 1px solid rgba(212, 175, 55, 0.22);
+  background: rgba(9, 22, 41, 0.92);
+  color: #f7f3ea;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.ft-mtree-sub-item.is-focused .ft-mtree-sub-btn,
+.ft-mtree-sub-btn:hover {
+  border-color: #e8cf7f;
+  background: #142c50;
+}
+
+.ft-mtree-sub-roman {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 0.82rem;
+  color: #e8cf7f;
+  min-width: 18px;
+}
+
+.ft-mtree-sub-name {
+  flex: 1;
+  min-width: 0;
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: #f7f3ea;
+  line-height: 1.3;
+}
+
+.ft-mtree-sub-count {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: #e8cf7f;
+  background: rgba(212, 175, 55, 0.14);
+  padding: 2px 7px;
+  border-radius: 4px;
+}
+
+.ft-mtree-sub-arrow {
+  color: #9bb0ca;
+  flex-shrink: 0;
+}
+
+.ft-node-action-btn:hover {
+  background: rgba(212, 175, 55, 0.18);
+  border-color: #e8cf7f;
+}
+
+.ft-node-action-btn--primary {
+  background: rgba(212, 175, 55, 0.18);
+  color: #e8cf7f;
+}
+
+.ft-node--sub {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 12px;
+  background: #0c1c34;
+  border: 1px solid rgba(212, 175, 55, 0.34);
+  cursor: pointer;
+  text-align: left;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.ft-node--sub:hover,
+.ft-node--sub.is-focused {
+  background: #173259;
+  border-color: #e8cf7f;
+}
+
+.ft-node-sub-roman {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 0.78rem;
+  color: #e8cf7f;
+  flex-shrink: 0;
+}
+
+.ft-node-sub-name {
+  flex: 1;
+  min-width: 0;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: #f7f3ea;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ft-node-sub-count {
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: #e8cf7f;
+  background: rgba(212, 175, 55, 0.14);
+  padding: 2px 6px;
+  border-radius: 4px;
+  flex-shrink: 0;
+}
+
+/* Canvas HUD Controls */
+.ft-canvas-hud {
+  position: absolute;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border-radius: 10px;
+  background: rgba(6, 16, 31, 0.88);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(212, 175, 55, 0.3);
+  color: var(--ft-ink-light);
+}
+
+.ft-canvas-hud--tl {
+  top: 16px;
+  left: 16px;
+  flex-wrap: wrap;
+}
+
+.ft-canvas-hud--tr {
+  top: 16px;
+  right: 16px;
+}
+
+.ft-canvas-hud--br {
+  bottom: 16px;
+  right: 16px;
+}
+
+.ft-canvas-hint {
+  font-size: 0.78rem;
+  color: var(--ft-ink-light-muted);
+}
+
+.ft-canvas-focus-label {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #e8cf7f;
+}
+
+.ft-canvas-hud-btn {
+  height: 32px;
+  padding: 0 12px;
+  border-radius: 6px;
+  border: 1px solid rgba(212, 175, 55, 0.34);
+  background: rgba(255, 255, 255, 0.06);
+  color: #f7f3ea;
+  font-size: 0.78rem;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+}
+
+.ft-canvas-hud-btn:hover {
+  background: rgba(212, 175, 55, 0.2);
+  border-color: #e8cf7f;
+}
+
+.ft-canvas-hud-btn--gold {
+  background: #d4af37;
+  color: #06101f;
+  border-color: #d4af37;
+}
+
+.ft-canvas-hud-btn--gold:hover {
+  background: #e8cf7f;
+  color: #06101f;
+}
+
+.ft-canvas-icon-btn {
+  width: 36px;
+  height: 36px;
+  border-radius: 6px;
+  border: 1px solid rgba(212, 175, 55, 0.28);
+  background: rgba(255, 255, 255, 0.05);
+  color: #f7f3ea;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.ft-canvas-icon-btn:hover:not(:disabled) {
+  background: rgba(212, 175, 55, 0.2);
+  border-color: #e8cf7f;
+}
+
+.ft-canvas-icon-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.ft-canvas-zoom-readout {
+  min-width: 44px;
+  text-align: center;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #e8cf7f;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ==========================================================================
+   FULL-HEIGHT SLIDE-OVER ARCHIVAL DOSSIER DRAWER
+   ========================================================================== */
+.ft-drawer-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 3000;
+  background: rgba(5, 13, 26, 0.72);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  display: flex;
+  justify-content: flex-end;
+  animation: ftFadeIn 0.2s ease-out;
+}
+
+@keyframes ftFadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes ftDrawerSlide {
+  from {
+    transform: translateX(32px);
+    opacity: 0.88;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+.ft-drawer {
+  width: min(680px, 100vw);
+  height: 100dvh;
+  background: #fffdfa;
+  color: #363028;
+  box-shadow: -12px 0 44px rgba(4, 10, 22, 0.4);
+  display: flex;
+  flex-direction: column;
+  animation: ftDrawerSlide 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+  border-left: 1px solid rgba(212, 175, 55, 0.35);
+}
+
+.ft-drawer-header {
+  flex-shrink: 0;
+  background: linear-gradient(180deg, #06101f 0%, #0b1c36 100%);
+  color: #f7f3ea;
+  padding: 20px 26px 20px;
+  border-bottom: 1px solid rgba(212, 175, 55, 0.34);
+}
+
+.ft-drawer-top-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.ft-drawer-breadcrumb {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  font-size: 0.76rem;
+  color: #9bb0ca;
+}
+
+.ft-drawer-crumb-current {
+  color: #e8cf7f;
+  font-weight: 600;
+}
+
+.ft-drawer-close {
+  width: 38px;
+  height: 38px;
+  border-radius: 8px;
+  border: 1px solid rgba(212, 175, 55, 0.3);
+  background: rgba(255, 255, 255, 0.06);
+  color: #f7f3ea;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background-color 0.18s ease, border-color 0.18s ease;
+}
+
+.ft-drawer-close:hover {
+  background: rgba(212, 175, 55, 0.22);
+  border-color: #e8cf7f;
+}
+
+.ft-drawer-identity {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin-bottom: 18px;
+}
+
+.ft-drawer-titles {
+  min-width: 0;
+}
+
+.ft-drawer-name {
+  font-family: var(--font-serif);
+  font-size: clamp(1.3rem, 2.4vw, 1.65rem);
+  font-weight: 700;
+  color: #ffffff;
+  line-height: 1.2;
+  margin: 0 0 4px;
+}
+
+.ft-drawer-epithet {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 0.94rem;
+  color: #e8cf7f;
+  margin: 0 0 4px;
+}
+
+.ft-drawer-meta {
+  font-size: 0.82rem;
+  color: #c2cedd;
+  margin: 0;
+}
+
+.ft-drawer-portrait-note {
+  font-size: 0.75rem;
+  color: #9bb0ca;
+  font-style: italic;
+  margin: 5px 0 0;
+}
+
+.ft-drawer-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.ft-drawer-action-btn {
+  height: 36px;
+  padding: 0 13px;
+  border-radius: 6px;
+  border: 1px solid rgba(212, 175, 55, 0.32);
+  background: rgba(255, 255, 255, 0.06);
+  color: #f7f3ea;
+  font-size: 0.8rem;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  cursor: pointer;
+  transition: background-color 0.18s ease, border-color 0.18s ease;
+}
+
+.ft-drawer-action-btn:hover {
+  background: rgba(212, 175, 55, 0.18);
+  border-color: #e8cf7f;
+}
+
+/* Dossier Body */
+.ft-drawer-body {
+  flex: 1;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 22px 26px 32px;
+  background: #fffdfa;
+}
+
+.ft-drawer-body::-webkit-scrollbar {
+  width: 8px;
+}
+
+.ft-drawer-body::-webkit-scrollbar-track {
+  background: #f7f3ea;
+}
+
+.ft-drawer-body::-webkit-scrollbar-thumb {
+  background: rgba(125, 91, 11, 0.3);
+  border-radius: 999px;
+}
+
+.ft-drawer-search-bar {
+  position: relative;
+  display: flex;
+  align-items: center;
+  margin-bottom: 22px;
+}
+
+.ft-drawer-search-icon {
+  position: absolute;
+  left: 13px;
+  color: #595144;
+  pointer-events: none;
+}
+
+.ft-drawer-search-input {
+  width: 100%;
+  height: 40px;
+  padding: 0 38px 0 38px;
+  border-radius: 8px;
+  border: 1px solid rgba(9, 24, 45, 0.18);
+  background: #f7f3ea;
+  color: #09182d;
+  font-size: 0.88rem;
+  font-family: var(--font-sans);
+}
+
+.ft-drawer-search-input::placeholder {
+  color: #595144;
+}
+
+.ft-drawer-search-input:focus {
+  outline: none;
+  background: #ffffff;
+  border-color: #7d5b0b;
+  box-shadow: 0 0 0 3px rgba(125, 91, 11, 0.14);
+}
+
+.ft-drawer-search-clear {
+  position: absolute;
+  right: 6px;
+  width: 30px;
+  height: 30px;
+  border: none;
+  background: transparent;
+  color: #595144;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.ft-drawer-empty {
+  text-align: center;
+  padding: 36px 20px;
+  background: #f7f3ea;
+  border-radius: 10px;
+  border: 1px solid rgba(9, 24, 45, 0.12);
+}
+
+.ft-drawer-empty p {
+  color: #595144;
+  margin: 0 0 14px;
+}
+
+/* Sub-Branch Architectural Ledger inside Dossier */
+.ft-subbranch-ledger {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.ft-subbranch-block {
+  padding: 16px 18px;
+  border-radius: 10px;
+  background: #f7f3ea;
+  border: 1px solid rgba(9, 24, 45, 0.1);
+  transition: border-color 0.25s ease, background-color 0.25s ease;
+}
+
+.ft-subbranch-block.is-target {
+  border-color: #7d5b0b;
+  background: #f6eed9;
+}
+
+.ft-subbranch-header {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.ft-subbranch-roman {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 0.98rem;
+  font-weight: 700;
+  color: #7d5b0b;
+  min-width: 24px;
+}
+
+.ft-subbranch-name {
+  font-family: var(--font-serif);
+  font-size: 1.08rem;
+  font-weight: 700;
+  color: #09182d;
+  margin: 0;
+  flex: 1;
+  min-width: 180px;
+}
+
+.ft-subbranch-tally {
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: #595144;
+  white-space: nowrap;
+}
+
+/* Fine 1px vertical brass stem + horizontal ticks for Gen 4 Descendants */
+.ft-descendants-tree {
+  list-style: none;
+  margin: 12px 0 0 11px;
+  padding: 4px 0 2px 22px;
+  border-left: 1px solid rgba(125, 91, 11, 0.42);
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 6px 18px;
+}
+
+.ft-descendant-node {
+  position: relative;
+  display: flex;
+  align-items: baseline;
+  gap: 7px;
+  font-size: 0.88rem;
+  line-height: 1.45;
+  color: #363028;
+  padding: 3px 0;
+}
+
+.ft-descendant-node::before {
+  content: "";
+  position: absolute;
+  left: -22px;
+  top: 13px;
+  width: 14px;
+  height: 1px;
+  background: rgba(125, 91, 11, 0.35);
+}
+
+.ft-descendant-letter {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 0.82rem;
+  color: #7d5b0b;
+  min-width: 16px;
+}
+
+.ft-descendant-name {
+  color: #09182d;
+  font-weight: 500;
+}
+
+/* Sticky Sibling Stepper Footer */
+.ft-drawer-footer {
+  flex-shrink: 0;
+  padding: 14px 22px;
+  background: #f7f3ea;
+  border-top: 1px solid rgba(9, 24, 45, 0.14);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.ft-stepper-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 40px;
+  padding: 0 12px;
+  border-radius: 8px;
+  border: 1px solid rgba(9, 24, 45, 0.16);
+  background: #ffffff;
+  color: #09182d;
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  max-width: 42%;
+  transition: border-color 0.18s ease, background-color 0.18s ease;
+}
+
+.ft-stepper-btn:hover:not(:disabled) {
+  border-color: #7d5b0b;
+  background: #fffdfa;
+}
+
+.ft-stepper-btn:disabled {
+  opacity: 0.42;
+  cursor: not-allowed;
+}
+
+.ft-stepper-text {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ft-stepper-counter {
+  font-family: var(--font-royal);
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #7d5b0b;
+  letter-spacing: 0.1em;
+  white-space: nowrap;
+}
+
+/* ==========================================================================
+   HISTORICAL CHART MUSEUM LIGHTBOX
+   ========================================================================== */
+.ft-lightbox-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 3200;
+  background: rgba(4, 10, 22, 0.88);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.ft-lightbox-shell {
+  width: min(1240px, 100%);
+  height: min(88vh, 860px);
+  background: #06101f;
+  border: 1px solid rgba(212, 175, 55, 0.36);
+  border-radius: 14px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  box-shadow: 0 28px 72px rgba(0, 0, 0, 0.55);
+}
+
+.ft-lightbox-bar {
+  padding: 16px 22px;
+  border-bottom: 1px solid rgba(212, 175, 55, 0.24);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.ft-lightbox-title {
+  font-family: var(--font-serif);
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: #ffffff;
+  margin: 0 0 2px;
+}
+
+.ft-lightbox-sub {
+  font-size: 0.8rem;
+  color: #9bb0ca;
+  margin: 0;
+}
+
+.ft-lightbox-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.ft-lightbox-stage {
+  flex: 1;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #040b16;
+  padding: 16px;
+  user-select: none;
+  touch-action: none;
+}
+
+.ft-lightbox-stage.is-zoomed {
+  cursor: grab;
+}
+
+.ft-lightbox-stage.is-dragging {
+  cursor: grabbing;
+}
+
+.ft-lightbox-canvas {
+  transition: transform 0.16s ease-out;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ft-lightbox-stage.is-dragging .ft-lightbox-canvas {
+  transition: none;
+}
+
+.ft-lightbox-img {
+  max-width: 100%;
+  max-height: 74vh;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  border-radius: 6px;
+  border: 1px solid rgba(212, 175, 55, 0.24);
+}
+
+/* ==========================================================================
+   PRINTABLE SINGLE-BRANCH ARCHIVAL PEDIGREE SHEET
+   ========================================================================== */
+.ft-print-sheet {
+  display: none;
+}
+
+@media print {
+  header.header-nav-container,
+  footer,
+  .ft-root,
+  .ft-drawer-backdrop,
+  .ft-lightbox-backdrop {
+    display: none !important;
+  }
+
+  .ft-print-sheet {
+    display: block !important;
+    color: #09182d;
+    background: #ffffff;
+    font-family: Georgia, "Times New Roman", serif;
+    padding: 0;
+  }
+
+  .ft-print-header {
+    border-bottom: 1.5px solid #7d5b0b;
+    padding-bottom: 14px;
+    margin-bottom: 22px;
+  }
+
+  .ft-print-dynasty {
+    font-size: 10pt;
+    letter-spacing: 0.14em;
+    color: #7d5b0b;
+    margin-bottom: 6px;
+  }
+
+  .ft-print-header h1 {
+    font-size: 20pt;
+    margin: 0 0 6px;
+    color: #09182d;
+  }
+
+  .ft-print-header p {
+    font-size: 10.5pt;
+    color: #363028;
+    margin: 0;
+  }
+
+  .ft-print-sub {
+    break-inside: avoid;
+    margin-bottom: 16px;
+  }
+
+  .ft-print-sub h2 {
+    font-size: 12.5pt;
+    margin: 0 0 6px;
+    color: #09182d;
+  }
+
+  .ft-print-sub ul {
+    list-style: none;
+    margin: 0;
+    padding: 0 0 0 18px;
+    border-left: 1px solid #7d5b0b;
+    columns: 2;
+    column-gap: 24px;
+  }
+
+  .ft-print-sub li {
+    font-size: 10.5pt;
+    line-height: 1.5;
+    padding: 1px 0;
+  }
+
+  .ft-print-sub li span {
+    color: #7d5b0b;
+    font-style: italic;
+    margin-right: 4px;
+  }
+}
+
+/* ==========================================================================
+   RESPONSIVE REFINEMENTS (TABLET & MOBILE)
+   ========================================================================== */
+@media (max-width: 1024px) {
+  .ft-houses-row {
+    gap: 14px;
+  }
+
+  .ft-command-bar {
+    padding: 12px 20px;
+  }
+}
+
+@media (max-width: 900px) {
+  .ft-command-bar-shell {
+    top: 74px;
+  }
+}
+
+@media (max-width: 768px) {
+  /* Unstick Command Bar on phones so the full viewport belongs to the tree while scrolling */
+  .ft-command-bar-shell {
+    position: relative;
+    top: auto;
+  }
+
+  .ft-crown {
+    padding: 40px 18px 36px;
+  }
+
+  .ft-masthead {
+    margin-bottom: 28px;
+  }
+
+  .ft-telemetry-row {
+    padding: 12px 14px;
+    gap: 12px;
+  }
+
+  .ft-telemetry-sep {
+    display: none;
+  }
+
+  .ft-progenitor-monument {
+    flex-direction: column;
+    text-align: center;
+    padding: 20px 18px;
+    gap: 14px;
+  }
+
+  .ft-crown-connectors {
+    display: none;
+  }
+
+  .ft-crown-mobile-stem {
+    display: block;
+    width: 1px;
+    height: 28px;
+    margin: 0 auto;
+    background: rgba(232, 207, 127, 0.72);
+  }
+
+  .ft-houses-row {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .ft-command-bar {
+    padding: 12px 16px;
+    gap: 10px;
+  }
+
+  .ft-search-cluster {
+    flex-basis: 100%;
+    min-width: 0;
+  }
+
+  .ft-controls-right {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .ft-house-filters {
+    flex: 1;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .ft-filter-pill,
+  .ft-view-tab {
+    height: 40px;
+    font-size: 0.8rem;
+  }
+
+  .ft-folio-shell {
+    padding: 32px 16px 64px;
+  }
+
+  .ft-house-spine-wrap {
+    padding-left: 14px;
+  }
+
+  .ft-branches-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .ft-canvas-shell {
+    padding: 18px 14px 48px;
+  }
+
+  .ft-canvas-viewport {
+    height: 68vh;
+    min-height: 460px;
+  }
+
+  .ft-canvas-hint {
+    display: none;
+  }
+
+  /* Prevent Guided Camera Dock and Zoom Controls from colliding on narrow fullscreen phones */
+  .ft-camera-dock {
+    left: 12px;
+    right: 12px;
+    bottom: 12px;
+    max-width: none;
+    justify-content: space-between;
+    gap: 4px;
+    padding: 5px;
+  }
+
+  .ft-camera-pill {
+    padding: 0 8px;
+    font-size: 0.74rem;
+    flex: 1;
+    text-align: center;
+  }
+
+  .ft-canvas-hud--br {
+    bottom: 78px;
+    right: 12px;
+  }
+
+  .ft-canvas-hud--tl {
+    top: 12px;
+    left: 12px;
+  }
+
+  .ft-canvas-hud--tr {
+    top: 12px;
+    right: 12px;
+  }
+
+  .ft-drawer-header {
+    padding: 16px 18px;
+  }
+
+  .ft-drawer-body {
+    padding: 18px;
+  }
+
+  .ft-descendants-tree {
+    grid-template-columns: 1fr;
+  }
+
+  .ft-drawer-footer {
+    padding: 12px 16px;
+  }
+}
+
+@media (max-width: 480px) {
+  .ft-view-switch {
+    width: 100%;
+  }
+
+  .ft-view-tab {
+    flex: 1;
+    justify-content: center;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ft-drawer,
+  .ft-drawer-backdrop,
+  .ft-branch-plate-trigger,
+  .ft-progenitor-monument,
+  .ft-house-pedestal,
+  .ft-lightbox-canvas,
+  .ft-canvas-stage.is-gliding,
+  .ft-mtree-chevron {
+    animation: none !important;
+    transition: none !important;
+  }
+}
